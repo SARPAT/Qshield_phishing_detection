@@ -1,5 +1,5 @@
 # large / regenerable artifacts — never committed
-data/
+/data/
 models/*
 !models/README.md
 !models/.gitkeep

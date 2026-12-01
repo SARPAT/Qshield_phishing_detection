@@ -1,0 +1,8 @@
+# Stream S1 (data + text/URL models). Base deps come from pyproject.toml.
+# Serving the shipped models: scikit-learn must match models/manifest.json exactly.
+xgboost>=2.0            # url_hc_xgb.joblib
+pyarrow>=15             # data/*.parquet
+# Rebuilding data / training (scripts/prepare_data.py, train_*.py):
+datasets>=2.18          # zefang-liu/phishing-email-dataset
+ucimlrepo>=0.0.7        # PhiUSIIL (UCI 967)
+# DistilBERT (scripts/train_distilbert.py, QSHIELD_TEXT_MODEL=distilbert): pip install -e ".[bert]"

@@ -1,0 +1,17 @@
+# Stream S1 (data + text/URL models): runs tests/s1 with the S1 extras installed.
+name: ci-s1
+on:
+  push:
+    branches: [main]
+    paths: ["qshield/**", "scripts/**", "tests/**", "requirements/s1-models.txt", ".github/workflows/ci-s1.yml"]
+  pull_request:
+    paths: ["qshield/**", "scripts/**", "tests/**", "requirements/s1-models.txt", ".github/workflows/ci-s1.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -e ".[dev]" -r requirements/s1-models.txt
+      - run: pytest -q tests/s1 tests/test_skeleton.py
