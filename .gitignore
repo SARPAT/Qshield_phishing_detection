@@ -1,6 +1,8 @@
 # large / regenerable artifacts — never committed
 data/
-models/
+models/*
+!models/README.md
+!models/.gitkeep
 *.bin
 *.safetensors
 *.pt
@@ -11,3 +13,12 @@ runs/
 wandb/
 __pycache__/
 .ipynb_checkpoints/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# app builds
+node_modules/
+frontend/dist/
+backend/target/
+.env

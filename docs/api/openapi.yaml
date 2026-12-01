@@ -1,0 +1,272 @@
+openapi: 3.0.3
+info:
+  title: QShield API
+  version: 0.1.0
+  description: |
+    FROZEN CONTRACT between streams. Two services share these schemas:
+
+    * **Inference sidecar** (FastAPI, Python, port 8001, stream S4): wraps
+      `qshield.pipeline`. Paths under `/v1`.
+    * **Backend** (Spring Boot, Java, port 8080, stream S4): what the React
+      dashboard (stream S5) calls. Persists scans, proxies to the sidecar.
+      Paths under `/api`.
+
+    Every scan runs all four detector configurations (C1..C4) so the UI can
+    show "text-only says safe, QShield says phishing" side by side.
+    `AnalysisResult` mirrors `qshield/contracts.py` exactly.
+
+servers:
+  - url: http://localhost:8080
+    description: Backend (frontend talks to this)
+  - url: http://localhost:8001
+    description: Inference sidecar (backend talks to this)
+
+paths:
+  # ------------------------------------------------------------------ sidecar
+  /v1/health:
+    get:
+      summary: Sidecar liveness + which real/stub components are loaded
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /v1/analyze:
+    post:
+      summary: Analyze one email under C1..C4
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                eml: { type: string, format: binary, description: "raw .eml file" }
+              required: [eml]
+          application/json:
+            schema: { $ref: "#/components/schemas/ComposeRequest" }
+      responses:
+        "200":
+          description: analysis
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnalyzeResponse" }
+        "400": { description: unparseable input }
+
+  # ------------------------------------------------------------------ backend
+  /api/health:
+    get:
+      summary: Backend health, includes sidecar health
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: UP }
+                  inference: { $ref: "#/components/schemas/Health" }
+  /api/scans:
+    post:
+      summary: Upload an .eml (multipart) or compose an email (JSON) and scan it
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                eml: { type: string, format: binary }
+              required: [eml]
+          application/json:
+            schema: { $ref: "#/components/schemas/ComposeRequest" }
+      responses:
+        "201":
+          description: created scan
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Scan" }
+    get:
+      summary: Scan history, newest first
+      parameters:
+        - { name: page, in: query, schema: { type: integer, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+        - { name: verdict, in: query, schema: { type: string, enum: [phishing, legitimate] } }
+      responses:
+        "200":
+          description: page of scans (without per-config detail)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/ScanSummary" } }
+                  total: { type: integer }
+                  page: { type: integer }
+                  size: { type: integer }
+  /api/scans/{id}:
+    get:
+      summary: Full scan detail
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        "200":
+          description: scan
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Scan" }
+        "404": { description: not found }
+  /api/scans/{id}/images/{index}:
+    get:
+      summary: Raw bytes of the index-th image of the scanned email (for the evidence view)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: index, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: image
+          content:
+            image/*: { schema: { type: string, format: binary } }
+  /api/samples:
+    get:
+      summary: Demo sample emails shipped in demo_samples/ (V0..V5 variants)
+      responses:
+        "200":
+          description: samples
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Sample" } }
+  /api/samples/{name}/scan:
+    post:
+      summary: Scan a bundled demo sample by file name
+      parameters: [{ name: name, in: path, required: true, schema: { type: string } }]
+      responses:
+        "201":
+          description: created scan
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Scan" }
+  /api/stats:
+    get:
+      summary: Dashboard counters
+      responses:
+        "200":
+          description: stats
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalScans: { type: integer }
+                  phishing: { type: integer }
+                  legitimate: { type: integer }
+                  rescuedByVisual: { type: integer, description: "scans where C1 said legitimate but C4 said phishing" }
+                  byDay: { type: array, items: { type: object, properties: { day: { type: string, format: date }, phishing: { type: integer }, legitimate: { type: integer } } } }
+
+components:
+  schemas:
+    ComposeRequest:
+      type: object
+      description: Build an email in the UI instead of uploading an .eml
+      properties:
+        subject: { type: string }
+        sender: { type: string }
+        bodyText: { type: string, description: "may contain half-block QR characters" }
+        images:
+          type: array
+          items:
+            type: object
+            properties:
+              filename: { type: string }
+              contentType: { type: string, example: image/png }
+              dataBase64: { type: string }
+      required: [bodyText]
+    Health:
+      type: object
+      properties:
+        status: { type: string, example: ok }
+        components:
+          type: object
+          description: "component -> implementation name; names starting with 'stub' mean the real one is not loaded"
+          additionalProperties: { type: string }
+          example: { text: tfidf_lr, url: char_ngram_lr, ocr: tesseract-5.3, "zxing-cpp": "2.2.0", pyzbar: "0.1.9", halfblock: halfblock }
+    SegmentResult:
+      type: object
+      properties:
+        segment: { type: string, enum: [text, url, ocr, qr] }
+        applicable: { type: boolean }
+        score: { type: number, nullable: true }
+        evidence: { type: object, additionalProperties: true }
+    OcrResult:
+      type: object
+      properties:
+        image_index: { type: integer }
+        text: { type: string }
+        ms: { type: number }
+    DecodedQr:
+      type: object
+      properties:
+        payload: { type: string }
+        source: { type: string, enum: [image, text] }
+        decoder: { type: string, enum: [zxing-cpp, pyzbar, opencv, halfblock] }
+        image_index: { type: integer, nullable: true }
+        bbox: { type: array, nullable: true, items: { type: array, items: { type: integer } } }
+    AnalysisResult:
+      type: object
+      properties:
+        config: { type: string, enum: [C1, C2, C3, C4] }
+        verdict: { type: string, enum: [phishing, legitimate] }
+        score: { type: number }
+        threshold: { type: number }
+        segments: { type: array, items: { $ref: "#/components/schemas/SegmentResult" } }
+        ocr: { type: array, items: { $ref: "#/components/schemas/OcrResult" } }
+        qr_codes: { type: array, items: { $ref: "#/components/schemas/DecodedQr" } }
+        timings_ms: { type: object, additionalProperties: { type: number } }
+        model_versions: { type: object, additionalProperties: { type: string } }
+    EmailSummary:
+      type: object
+      properties:
+        subject: { type: string }
+        sender: { type: string }
+        bodyText: { type: string }
+        imageCount: { type: integer }
+        links: { type: array, items: { type: string } }
+    AnalyzeResponse:
+      type: object
+      properties:
+        email: { $ref: "#/components/schemas/EmailSummary" }
+        results:
+          type: object
+          description: keyed by config id
+          properties:
+            C1: { $ref: "#/components/schemas/AnalysisResult" }
+            C2: { $ref: "#/components/schemas/AnalysisResult" }
+            C3: { $ref: "#/components/schemas/AnalysisResult" }
+            C4: { $ref: "#/components/schemas/AnalysisResult" }
+    ScanSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+        source: { type: string, enum: [upload, compose, sample] }
+        subject: { type: string }
+        sender: { type: string }
+        verdict: { type: string, enum: [phishing, legitimate], description: "C4 verdict" }
+        score: { type: number, description: "C4 fused score" }
+        textOnlyVerdict: { type: string, enum: [phishing, legitimate], description: "C1 verdict" }
+    Scan:
+      allOf:
+        - $ref: "#/components/schemas/ScanSummary"
+        - type: object
+          properties:
+            email: { $ref: "#/components/schemas/EmailSummary" }
+            results:
+              $ref: "#/components/schemas/AnalyzeResponse/properties/results"
+    Sample:
+      type: object
+      properties:
+        name: { type: string, example: v3_inverted_qr_phish_01.eml }
+        variant: { type: string, enum: [V0, V1, V2, V3, V4, V5] }
+        label: { type: string, enum: [phishing, legitimate] }
+        description: { type: string }

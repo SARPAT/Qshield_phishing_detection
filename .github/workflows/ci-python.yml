@@ -1,0 +1,16 @@
+# Python package CI (skeleton). Streams add their own workflow files
+# (ci-backend.yml, ci-frontend.yml, ...) instead of editing this one.
+name: ci-python
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr libzbar0
+      - run: pip install -e ".[visual,serve,dev]"
+      - run: pytest -q
