@@ -1,0 +1,21 @@
+# Stream S4: Spring Boot backend tests and container builds.
+name: ci-backend
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - run: mvn -B test
+        working-directory: backend
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f services/inference/Dockerfile -t qshield-inference .
+      - run: docker build -f backend/Dockerfile -t qshield-backend .
+      - run: docker build -f frontend/Dockerfile -t qshield-frontend .

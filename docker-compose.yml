@@ -1,0 +1,52 @@
+# QShield full stack:  docker compose up --build   ->  dashboard on http://localhost:5173
+#   postgres :5432  <-  backend (Spring Boot) :8080  ->  inference (FastAPI) :8001
+#   frontend (nginx serving the Vite build, /api proxied to backend) :5173
+name: qshield
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: qshield
+      POSTGRES_USER: qshield
+      POSTGRES_PASSWORD: qshield
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qshield -d qshield"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  inference:
+    build: { context: ., dockerfile: services/inference/Dockerfile }
+    environment:
+      QSHIELD_TEXT_MODEL: ${QSHIELD_TEXT_MODEL:-tfidf_lr}
+    ports: ["8001:8001"]
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      QSHIELD_DB_URL: jdbc:postgresql://postgres:5432/qshield
+      QSHIELD_DB_USER: qshield
+      QSHIELD_DB_PASSWORD: qshield
+      QSHIELD_INFERENCE_URL: http://inference:8001
+      QSHIELD_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports: ["8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      inference: { condition: service_healthy }
+
+  frontend:
+    # S5 image: nginx serves the SPA and proxies /api to $BACKEND_URL.
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports: ["5173:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+
+volumes:
+  pgdata:

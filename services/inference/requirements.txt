@@ -1,0 +1,4 @@
+# Sidecar runtime (the qshield package itself is installed from the repo root)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9

@@ -1,0 +1,5 @@
+# Stream S4 (serving). Python side only; the backend uses Maven (backend/pom.xml).
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+httpx>=0.27          # tests (fastapi.testclient)

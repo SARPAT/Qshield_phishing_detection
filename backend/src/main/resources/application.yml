@@ -1,0 +1,55 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: qshield-backend
+  profiles:
+    default: h2
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+qshield:
+  inference-url: ${QSHIELD_INFERENCE_URL:http://localhost:8001}
+  samples-dir: ${QSHIELD_SAMPLES_DIR:../demo_samples}
+  cors-origins: ${QSHIELD_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+---
+# Local development: file-backed H2 so history survives restarts. Console at /h2-console.
+spring:
+  config:
+    activate:
+      on-profile: h2
+  datasource:
+    url: ${QSHIELD_H2_URL:jdbc:h2:file:./target/qshield-db}
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+
+---
+# docker-compose / production
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${QSHIELD_DB_URL:jdbc:postgresql://localhost:5432/qshield}
+    username: ${QSHIELD_DB_USER:qshield}
+    password: ${QSHIELD_DB_PASSWORD:qshield}
