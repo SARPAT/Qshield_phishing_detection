@@ -1,0 +1,13 @@
+From: Northwind Bank Security <security@northwind-bank-alerts.example>
+To: student@college.example
+Subject: Action required: your Northwind Bank account is on hold
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear customer, we detected an unusual sign-in attempt on your Northwind Bank =
+account and have temporarily suspended online access. To restore access you m=
+ust verify your identity and confirm your password within 24 hours. If you do=
+ not verify your account it will be permanently closed and any pending paymen=
+ts will be cancelled. Scan the code or visit the secure verification page to =
+continue. Thank you for banking with us. Northwind Bank Security Team

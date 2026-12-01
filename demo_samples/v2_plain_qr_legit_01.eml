@@ -1,0 +1,45 @@
+From: Contoso College Library <library@contoso-college.example>
+To: student@college.example
+Subject: Library notice
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="==qshield-boundary-0=="
+
+--==qshield-boundary-0==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Scan the code below for more information.
+
+--==qshield-boundary-0==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="qr.png"
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2CAIAAABqcO2fAAAFSElEQVR4nO3dS47cOBQAwemB739l
+z3qgDUHw53TEukuqdicImBCffn7//v0PdP17+wvAXhInTuLESZw4iRMnceIkTpzEiZM4cRInTuLE
+SZw4iRMnceIkTpzEiZM4cRInTuLESZw4iRMnceIkTtyvVRf6+flZdakJI9Ngvt9w36f23X2Vu3cf
+sWrCj1WcOIkTJ3HiJE6cxIlbtqPytW/m7b7/6a+68tx1RnZdVv3MnD/xb2oVJ07ixEmcOIkTJ3Hi
+Nu6ofM39r3nVMyEjP7PvXiNG9kZW3f3u737yDVNWceIkTpzEiZM4cRIn7uiOyvtG9ge+uwGrnhKZ
+u/vcvf6et2ZbxYmTOHESJ07ixEmcODsq/7PvKZGRfY99s032nQN6n1WcOIkTJ3HiJE6cxIk7uqPS
++F/83JMkc9eZu/KqT9298ipWceIkTpzEiZM4cRInbuOOyt03xXzNPX+y6jonp87um1772t90hFWc
+OIkTJ3HiJE6cxIn7ef8ZgzknZ5K8toNR/ZvOsYoTJ3HiJE6cxImTOHHLdlTmdhVWOTn3dd/3eW2H
+5+7faxWrOHESJ07ixEmcOIkT99xk2vffm7Pv++x74/O+ybT7Zvmu+oZWceIkTpzEiZM4cRInbuOp
+n5MzN/Y9X3Fy+sprzwvtex5m7l5zrOLESZw4iRMnceIkTtxz7/pZtc9w917fK5+cXnvy/M7Xa9Nr
+reLESZw4iRMnceIkTtyyHZW7Z2G+3p9Jsu+JlK/XJuWe3HWxihMnceIkTpzEiZM4cX/kqZ+T3/nk
++4u/Tp4DWvWpue/zZY4KDJE4cRInTuLESZy45971c3fq7Ih9b8nZ97vPXWfEye88xypOnMSJkzhx
+EidO4sRt3FEZ8drd3586+3Xydz+5d7SKVZw4iRMnceIkTpzEiVs2R+W1HYOT5r5hdf7Jvid/5ljF
+iZM4cRInTuLESZy4jZNp9zl5qmXu7l9zZ4VWvSFoxMmnVjyjAstInDiJEydx4iRO3NG3J484OUdl
+1USUfXsIJ/815qzaKTJHBSZJnDiJEydx4iRO3NHJtHOf2vdu4pPf+evukzZ3nZw8YxUnTuLESZw4
+iRMnceI2PqNy8jTK3dmwX6tOBo1ced9klZOTe/exihMnceIkTpzEiZM4cRt3VFadoPle5+QU3Lm7
+n3x78r75J++/b3qEVZw4iRMnceIkTpzEibt86mfkOiNO/hZ334x88jTTiPffp2wVJ07ixEmcOIkT
+J3Hijk6mPXmqZeTuq/YZTu7DvD8F9zVWceIkTpzEiZM4cRIn7uiOyr73BY/ca86+68ztsZw8GTRi
+1T6VybQwSeLESZw4iRMnceKWnfp5zfvnd1Y5+cTO3HXu/i2s4sRJnDiJEydx4iRO3LJnVO6eBxmZ
+H3vy6ZeTk2lX3X3kOvt2nMxRgUkSJ07ixEmcOIkT99xk2lX3uvv25K+7z6jsOye16veyowKTJE6c
+xImTOHESJ+65ybRfr+2E3J2IMvczqybYzDn5ruQvqzhxEidO4sRJnDiJE3d0R+WuVfse+/ZY9n3q
+7imkkSubowKTJE6cxImTOHESJ+4v2lF57VmXVddZ9TzMyL1Grjz3Hh+nfmCSxImTOHESJ07ixF1+
+e/Lde616uuPu25z33X3fMyonWcWJkzhxEidO4sRJnLiNk2lPunvuZu46+8657DuJM/epu3ODreLE
+SZw4iRMnceIkTtyyHRV4k1WcOIkTJ3HiJE6cxImTOHESJ07ixEmcOIkTJ3HiJE6cxImTOHESJ07i
+xEmcOIkTJ3HiJE6cxImTOHESJ+4/Jcz2HrNJtyYAAAAASUVORK5CYII=
+
+--==qshield-boundary-0==--

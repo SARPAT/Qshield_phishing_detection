@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "name": "v0_original_phish_01.eml",
+    "variant": "V0",
+    "label": "phishing",
+    "description": "Original email: the lure is plain text, every configuration sees it"
+  },
+  {
+    "name": "v0_original_legit_01.eml",
+    "variant": "V0",
+    "label": "legitimate",
+    "description": "Original email: the lure is plain text, every configuration sees it"
+  },
+  {
+    "name": "v1_lure_image_phish_01.eml",
+    "variant": "V1",
+    "label": "phishing",
+    "description": "Neutral stub body; the lure text is rendered into an attached image (needs OCR)"
+  },
+  {
+    "name": "v1_lure_image_legit_01.eml",
+    "variant": "V1",
+    "label": "legitimate",
+    "description": "Neutral stub body; the lure text is rendered into an attached image (needs OCR)"
+  },
+  {
+    "name": "v2_plain_qr_phish_01.eml",
+    "variant": "V2",
+    "label": "phishing",
+    "description": "Neutral stub body + plain black-on-white QR code pointing to northwind-bank.secure-login-verify.example"
+  },
+  {
+    "name": "v2_plain_qr_legit_01.eml",
+    "variant": "V2",
+    "label": "legitimate",
+    "description": "Neutral stub body + plain black-on-white QR code pointing to library.contoso-college.example"
+  },
+  {
+    "name": "v3_inverted_qr_phish_01.eml",
+    "variant": "V3",
+    "label": "phishing",
+    "description": "Neutral stub body + inverted-colour QR code to northwind-bank.secure-login-verify.example (pyzbar cannot read it)"
+  },
+  {
+    "name": "v3_inverted_qr_legit_01.eml",
+    "variant": "V3",
+    "label": "legitimate",
+    "description": "Neutral stub body + inverted-colour QR code to library.contoso-college.example (pyzbar cannot read it)"
+  },
+  {
+    "name": "v4_ascii_qr_phish_01.eml",
+    "variant": "V4",
+    "label": "phishing",
+    "description": "Neutral stub body + QR code drawn with Unicode half-block characters, as text, to northwind-bank.secure-login-verify.example"
+  },
+  {
+    "name": "v4_ascii_qr_legit_01.eml",
+    "variant": "V4",
+    "label": "legitimate",
+    "description": "Neutral stub body + QR code drawn with Unicode half-block characters, as text, to library.contoso-college.example"
+  },
+  {
+    "name": "v5_image_inverted_qr_phish_01.eml",
+    "variant": "V5",
+    "label": "phishing",
+    "description": "Lure rendered as an image + inverted-colour QR code to northwind-bank.secure-login-verify.example (realistic quishing)"
+  },
+  {
+    "name": "v5_image_inverted_qr_legit_01.eml",
+    "variant": "V5",
+    "label": "legitimate",
+    "description": "Lure rendered as an image + inverted-colour QR code to library.contoso-college.example (realistic quishing)"
+  }
+]

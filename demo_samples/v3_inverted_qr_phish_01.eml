@@ -1,0 +1,49 @@
+From: Northwind Bank Security <security@northwind-bank-alerts.example>
+To: student@college.example
+Subject: Important notice
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="==qshield-boundary-0=="
+
+--==qshield-boundary-0==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Scan the code below for more information.
+
+--==qshield-boundary-0==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="qr.png"
+MIME-Version: 1.0
+
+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
+
+--==qshield-boundary-0==--

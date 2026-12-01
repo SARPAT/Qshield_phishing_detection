@@ -1,0 +1,12 @@
+From: Contoso College Library <library@contoso-college.example>
+To: student@college.example
+Subject: Library: your borrowed books are due next week
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hello, this is a friendly reminder that two items on your library card are du=
+e back on Monday. You can renew them online from the library catalogue, or re=
+turn them to the front desk at any time during opening hours. The reading roo=
+m is open until 9 pm during the exam period, and group study rooms can be boo=
+ked a week in advance. Have a good week, Contoso College Library
