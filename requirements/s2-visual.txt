@@ -1,0 +1,8 @@
+# Stream S2 (visual segment + .eml ingestion). Native deps: apt install tesseract-ocr libzbar0
+# All of these are already in pyproject's [visual] extra; pinned floors as tested.
+zxing-cpp>=2.2        # tested 3.2.0
+pyzbar>=0.1.9
+opencv-python-headless>=4.9
+pytesseract>=0.3.10   # tested with tesseract 5.3.4
+Pillow>=10.1          # ImageFont.load_default(size=...) used by tests
+qrcode[pil]>=7.4
