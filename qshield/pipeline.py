@@ -14,11 +14,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .contracts import (AnalysisResult, DecodedQr, DetectorConfig, OcrResult,
-                        ParsedEmail, SegmentResult)
+from .contracts import AnalysisResult, DecodedQr, DetectorConfig, OcrResult, ParsedEmail, SegmentResult
 from .fusion import THRESHOLD, Fusion, MaxFusion
-from .interfaces import (HalfBlockQrReader, OcrEngine, QrDecoder, TextScorer,
-                         UrlScorer)
+from .interfaces import HalfBlockQrReader, OcrEngine, QrDecoder, TextScorer, UrlScorer
 
 
 def looks_like_url(payload: str) -> bool:
@@ -58,7 +56,7 @@ class QShieldPipeline:
         real_ocr, memo = self.c.ocr, {}
 
         class _Memo:
-            def image_to_text(_, img):  # noqa: N805
+            def image_to_text(_, img):
                 key = img.tobytes().__hash__()
                 if key not in memo:
                     memo[key] = real_ocr.image_to_text(img)
