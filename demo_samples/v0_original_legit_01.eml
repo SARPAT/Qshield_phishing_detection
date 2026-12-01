@@ -1,12 +1,12 @@
-From: Contoso College Library <library@contoso-college.example>
+From: Dr. A. Rao, Contoso College CSE <a.rao@contoso-college.example>
 To: student@college.example
-Subject: Library: your borrowed books are due next week
+Subject: Reading for Thursday's seminar
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
 
-Hello, this is a friendly reminder that two items on your library card are du=
-e back on Monday. You can renew them online from the library catalogue, or re=
-turn them to the front desk at any time during opening hours. The reading roo=
-m is open until 9 pm during the exam period, and group study rooms can be boo=
-ked a week in advance. Have a good week, Contoso College Library
+Hello everyone, for Thursday's seminar on multimodal phishing detection pleas=
+e read the survey paper on arXiv before class. Sections 2 and 4 are the most =
+relevant for your mini projects, and we will discuss the evaluation methods i=
+n the second half. Bring one question each. The slides from last week are on =
+the course page. See you on Thursday, Dr. Rao

@@ -33,7 +33,7 @@
     "name": "v2_plain_qr_legit_01.eml",
     "variant": "V2",
     "label": "legitimate",
-    "description": "Neutral stub body + plain black-on-white QR code pointing to library.contoso-college.example"
+    "description": "Neutral stub body + plain black-on-white QR code pointing to arxiv.org"
   },
   {
     "name": "v3_inverted_qr_phish_01.eml",
@@ -45,7 +45,7 @@
     "name": "v3_inverted_qr_legit_01.eml",
     "variant": "V3",
     "label": "legitimate",
-    "description": "Neutral stub body + inverted-colour QR code to library.contoso-college.example (pyzbar cannot read it)"
+    "description": "Neutral stub body + inverted-colour QR code to arxiv.org (pyzbar cannot read it)"
   },
   {
     "name": "v4_ascii_qr_phish_01.eml",
@@ -57,7 +57,7 @@
     "name": "v4_ascii_qr_legit_01.eml",
     "variant": "V4",
     "label": "legitimate",
-    "description": "Neutral stub body + QR code drawn with Unicode half-block characters, as text, to library.contoso-college.example"
+    "description": "Neutral stub body + QR code drawn with Unicode half-block characters, as text, to arxiv.org"
   },
   {
     "name": "v5_image_inverted_qr_phish_01.eml",
@@ -69,6 +69,6 @@
     "name": "v5_image_inverted_qr_legit_01.eml",
     "variant": "V5",
     "label": "legitimate",
-    "description": "Lure rendered as an image + inverted-colour QR code to library.contoso-college.example (realistic quishing)"
+    "description": "Lure rendered as an image + inverted-colour QR code to arxiv.org (realistic quishing)"
   }
 ]

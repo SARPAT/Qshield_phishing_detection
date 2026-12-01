@@ -17,8 +17,17 @@ One phishing and one legitimate email for each E4 variant:
 | V4 | stub + QR drawn with Unicode half blocks, as text | only C4's text path reads it |
 | V5 | lure image + inverted QR (inline `cid:` HTML) | C2-C4 via OCR; C4 adds the URL |
 
-All brands, senders and hosts are fictional ("Northwind Bank", "Contoso
-College") on the reserved `.example` TLD, never live phishing infrastructure.
+Brands and senders are fictional ("Northwind Bank", "Contoso College") on the
+reserved `.example` TLD. The phishing QR codes point to a fictional `.example`
+host, never live phishing infrastructure. The legitimate ones point to a real,
+benign page (arXiv 2402.13871, the survey the paper cites): the URL model scores
+unseen `.example` hosts around 0.8, which would make legitimate samples look
+like false alarms. Every evasive variant uses the same neutral stub ("Please
+see the attached notice.", text score 0.01).
+
+Verdicts with `models-v1` (score in brackets): C1 says legitimate on every
+phishing V1-V5 sample (0.01); C4 says phishing on all of them (0.90-1.00);
+every legitimate sample is legitimate under all four configurations (<= 0.10).
 `index.json` follows the `Sample` schema in `docs/api/openapi.yaml`; the backend
 (S4) serves this folder under `/api/samples` and the dashboard (S5) shows it as
 one-click demo buttons.

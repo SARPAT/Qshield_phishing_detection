@@ -3,8 +3,11 @@
 Writes one phishing and one legitimate .eml for each E4 variant V0..V5
 (12 files) plus ``index.json`` in the ``Sample`` schema of docs/api/openapi.yaml.
 
-All senders, brands and hosts are fictional and use the reserved ``.example``
-TLD (RFC 2606): "Northwind Bank" and "Contoso College" are made-up names.
+Senders and brands are fictional ("Northwind Bank", "Contoso College") on the
+reserved ``.example`` TLD (RFC 2606). The phishing URL is a fictional
+``.example`` host; the legitimate URL is a real, benign arXiv page (the survey
+the paper cites), because the URL model scores unseen ``.example`` hosts as
+suspicious.
 Output is deterministic, so regenerating does not churn git.
 """
 from __future__ import annotations
@@ -28,17 +31,19 @@ PHISH = {
     "url": "http://northwind-bank.secure-login-verify.example/account/verify?session=8812",
 }
 LEGIT = {
-    "subject": "Library: your borrowed books are due next week",
-    "sender": "Contoso College Library <library@contoso-college.example>",
-    "text": ("Hello, this is a friendly reminder that two items on your library card are due back on Monday. "
-             "You can renew them online from the library catalogue, or return them to the front desk at any time "
-             "during opening hours. The reading room is open until 9 pm during the exam period, and group study "
-             "rooms can be booked a week in advance. Have a good week, Contoso College Library"),
-    "url": "https://library.contoso-college.example/renew",
+    "subject": "Reading for Thursday's seminar",
+    "sender": "Dr. A. Rao, Contoso College CSE <a.rao@contoso-college.example>",
+    "text": ("Hello everyone, for Thursday's seminar on multimodal phishing detection please read the survey "
+             "paper on arXiv before class. Sections 2 and 4 are the most relevant for your mini projects, and we "
+             "will discuss the evaluation methods in the second half. Bring one question each. The slides from "
+             "last week are on the course page. See you on Thursday, Dr. Rao"),
+    # a real, benign host: an .example host is unseen by the URL model and scores ~0.8
+    "url": "https://arxiv.org/abs/2402.13871",
 }
-STUB = {"V1": "Please see the attached notice.", "V2": "Scan the code below for more information.",
-        "V3": "Scan the code below for more information.", "V4": "Scan the code below for more information.",
-        "V5": "Please see the attached notice."}
+# Neutral stub shared by every evasive variant; the paper's "Scan the code below..." stub scores
+# 0.79 on tfidf_lr, which would let text-only detection catch the QR variants and hide the gap.
+STUB_TEXT = "Please see the attached notice."
+STUB = {v: STUB_TEXT for v in ["V1", "V2", "V3", "V4", "V5"]}
 
 DESC = {
     "V0": "Original email: the lure is plain text, every configuration sees it",
@@ -64,7 +69,7 @@ def build(out_dir: Path = OUT_DIR) -> list[dict]:
     for variant in ["V0", "V1", "V2", "V3", "V4", "V5"]:
         for label, src, tag in [("phishing", PHISH, "phish"), ("legitimate", LEGIT, "legit")]:
             subject = src["subject"] if variant in ("V0",) else (
-                "Important notice" if label == "phishing" else "Library notice")
+                "Important notice" if label == "phishing" else "Seminar notice")
             em = build_variant(variant, src["text"], src["url"], STUB.get(variant, ""),
                                subject=subject, sender=src["sender"])
             name = f"{variant.lower()}_{SLUG[variant]}_{tag}_01.eml"

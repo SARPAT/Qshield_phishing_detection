@@ -71,7 +71,8 @@ def test_demo_samples(tmp_path):
         for im in em.images:
             g = cv2.imdecode(np.frombuffer(im.data, np.uint8), 0)
             p = d_zxing(g)
-            assert p == "" or p.split("/")[2].endswith(".example")
+            host = p.split("/")[2] if p else ""
+            assert p == "" or host.endswith(".example") or (s["label"] == "legitimate" and host == "arxiv.org")
 
 
 def test_committed_demo_index_matches_generator(tmp_path):

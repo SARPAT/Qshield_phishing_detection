@@ -1,6 +1,6 @@
-From: Contoso College Library <library@contoso-college.example>
+From: Dr. A. Rao, Contoso College CSE <a.rao@contoso-college.example>
 To: student@college.example
-Subject: Library notice
+Subject: Seminar notice
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="==qshield-boundary-0=="
 
@@ -8,7 +8,7 @@ Content-Type: multipart/mixed; boundary="==qshield-boundary-0=="
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
-Scan the code below for more information.
+Please see the attached notice.
 
 --==qshield-boundary-0==
 Content-Type: image/png
@@ -16,31 +16,27 @@ Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="qr.png"
 MIME-Version: 1.0
 
-iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2CAIAAABqcO2fAAAFZklEQVR4nO3dO44FNQJA0WHEJojJ
-JyVnD2yXnJQVEY8qwLL843JO3F31uvvKUlv+/PDTz7/9B7r+e/sDwF4SJ07ixEmcOIkTJ3HiJE6c
-xImTOHESJ07ixEmcOIkTJ3HiJE6cxImTOHESJ07ixEmcOIkTJ3HiJE7cj6se9Ofvv6x61IT//frH
-337N9xPu+659b1/l7ttHzP2ev4zixEmcOIkTJ3HiJE7cshmVr1X/EX/t+09/1ZPnnjMy67Lqa+b8
-E/+mRnHiJE6cxImTOHESJ27jjMrX3H/Nq9aEjHzNvneNGJkbWfX2uz/7vpmZL6M4cRInTuLESZw4
-iRN3dEblfSPzA9/ZgFWrRObePveuk3MadxnFiZM4cRInTuLESZw4Myr/Z98qkZF5j31nm+zbB/Q+
-ozhxEidO4sRJnDiJE3d0RqXxX/zcSpK558w9edV33X3yKkZx4iROnMSJkzhxEidu44zK3ZtivubW
-n6x6zslTZ/edXvva33SEUZw4iRMnceIkTpzEifvhp59/u/0Ztjh5JslrMxjvrxs5yShOnMSJkzhx
-EidO4sQtm1GZm1VY5eS5r/s+z2szPHf/XqsYxYmTOHESJ07ixEmcuOdOpn3/3px9n2ffjc/7Tqbd
-d5bvqk9oFCdO4sRJnDiJEydx4jbu+jl55sa+9RUnT19ZNYewav3JvvUwc++aYxQnTuLESZw4iRMn
-ceKeu+tn1TzD3Xd9n3zy9NqT+3e+Xju91ihOnMSJkzhxEidO4sQtm1G5uxfm6/0zSfatSPl67aTc
-k7MuRnHiJE6cxImTOHESJ+4fuetn3w6Ru/cXf53cB7Tqu+Y+z5dzVGCIxImTOHESJ07ixD1318/d
-U2dH7LslZ9/PPvecESc/8xyjOHESJ07ixEmcOIkTt3FGZcTJNQ8jb3//1Nmvkz/7ybmjVYzixEmc
-OIkTJ3HiJE7csnNUXpsxOGnuE1bPP9m38meOUZw4iRMnceIkTpzEidt4Mu0+J3e1zL39a26v0Kob
-gkacXLVijQosI3HiJE6cxImTOHFHb08ecfIclVUnouybQzj525izaqbIOSowSeLESZw4iRMnceKO
-nkw791377iY++Zm/7q60uevkyTNGceIkTpzEiZM4cRInbuMalZO7Ue6eDfu1amfQyJP3naxy8uTe
-fYzixEmcOIkTJ3HiJE7cxhmVVTtovs85eQru3NtP3p687/yT9++bHmEUJ07ixEmcOIkTJ3HiLu/6
-GXnOiH23ML92M/LJ3Uwj3r9P2ShOnMSJkzhxEidO4sQdPZn25K6Wkbevmmc4OQ/z/im4rzGKEydx
-4iROnMSJkzhxR2dU9t0XPPKuOfueMzfHcnJn0IhV81ROpoVJEidO4sRJnDiJE7ds189r3t+/s8rJ
-FTtzz7n7tzCKEydx4iROnMSJkzhxy9ao3N0PMnJ+7MnVLydPpl319pHn7Jtxco4KTJI4cRInTuLE
-SZy4506mXfWuu7cnf91do7Jvn9Sqn8uMCkySOHESJ07ixEmcuOdOpv16bSbk7okoc1+z6gSbOSfv
-Sv4yihMnceIkTpzEiZM4cUdnVO5aNe+xb45l33fd3YU08mTnqMAkiRMnceIkTpzEifsXzai8ttZl
-1XNWrYcZedfIk+fu8bHrByZJnDiJEydx4iRO3OXbk+++a9Xqjru3Oe97+741KicZxYmTOHESJ07i
-xEmcuI0n0550d9/N3HP27XPZtxNn7rvunhtsFCdO4sRJnDiJEydx4pbNqMCbjOLESZw4iRMnceIk
-TpzEiZM4cRInTuLESZw4iRMnceIkTpzEiZM4cRInTuLESZw4iRMnceIkTpzEiZM4cX8BqdPmhjHd
-024AAAAASUVORK5CYII=
+iVBORw0KGgoAAAANSUhEUgAAAN4AAADeCAIAAADdBSngAAAEfUlEQVR4nO3dMW4cNxiA0SjIJVSr
+T+s+d9B13bvNidJnVAwG5M/Pq/dKYzW7kj8Q4A6HfHv/+PwDev48/QHga9IkSppESZMoaRIlTaKk
+SZQ0iZImUdIkSppESZMoaRIlTaKkSZQ0iZImUdIkSppESZMoaRIlTaKkSdRfqy70788fqy71wN//
+/Prfv1w/z53XPHuvSft+r1VW/X2MmkRJkyhpEiVNoqRJ1LIZ+tW+meydGeiqd191nVWz5mef5+z/
+xTNGTaKkSZQ0iZImUdIkauMM/ersPetVc8nJu/PX69x59zv66weMmkRJkyhpEiVNoqRJ1OgMfdK+
+GejZ1fJn19hPMmoSJU2ipEmUNImSJlEvO0N/ZtX98cm76q86ZzdqEiVNoqRJlDSJkiZRozP0V51L
+Xu1bi157vn4foyZR0iRKmkRJkyhpErVxhn52R/GrVfu9919zVfu/uMOoSZQ0iZImUdIkSppEvb1/
+fJ7+DFtMPhu+atb8nde0Xxk1iZImUdIkSppESZOoZTP0yXXd+04u699rnvzMq75neMaoSZQ0iZIm
+UdIkSppELVvlPrlme/Je8/e5Z3119vsKoyZR0iRKmkRJkyhpEjW6yv3sffZVr3lm8luFybXx7qHz
+7UiTKGkSJU2ipElU7rS1Z2eZ3XnNnSvvm9c/m+mf/Z7h7FMARk2ipEmUNImSJlHSJOo3uIc+OSuc
+fPJ63935fSbvzhs1iZImUdIkSppESZOojTP02lrrye8Hzu7Kfvb5cavceXHSJEqaREmTKGkStWyV
+e//Z8NfYO+7O32ffX3Vy3btRkyhpEiVNoqRJlDSJ2nja2iqTZ5Q/s+889FXvvurp/lXXucOoSZQ0
+iZImUdIkSppEbTxt7Y5nu7fdsW+OvGrHuWdXXqW/osCoSZQ0iZImUdIkSppEHV7lfkftRPLJz3P2
+e4/JlQBXRk2ipEmUNImSJlHSJOrwXu6rrJpLnv2e4ex+d/v2DXjGqEmUNImSJlHSJEqaROXOQ7+a
+nIE+s+o89Ml92PadKb+KUZMoaRIlTaKkSZQ0iRrdKa72LPYd/VPb9rHKHb4gTaKkSZQ0iZImUYd3
+itt3ncmZ7L4dzievXHve36hJlDSJkiZR0iRKmkRt3Clu0rPZ5dlTyfbNkSefVd/HqEmUNImSJlHS
+JEqaRG18Dn3y/PE7737n2fCz96MnTzZ/9lOeQwdpUiVNoqRJlDSJGt0pbvK0tcndy1d9nmc/tWrW
+fOd3dw8dpEmVNImSJlHSJOo32Mv9mX1r0e+81+RT3mfPRLNTHN+ONImSJlHSJEqaRL3sDP3q7Fx7
+1bPhz+5r11aw32HUJEqaREmTKGkSJU2iRmfotd3CryZ3eJs8IX1yJ71VjJpESZMoaRIlTaKkSdTG
+GfrZe7KT+5nX9rGffHp937cuRk2ipEmUNImSJlHSJOrt/ePz9GeALxg1iZImUdIkSppESZMoaRIl
+TaKkSZQ0iZImUdIkSppESZMoaRIlTaKkSZQ0iZImUdIkSppESZMoaRIlTaL+A0kfAN4gsbcmAAAA
+AElFTkSuQmCC
 
 --==qshield-boundary-0==--
