@@ -1,23 +1,21 @@
 import { useState } from "react";
-import { figures, tableI, tableII, tableIII, tableIV } from "../research/data";
+import { SectionHead } from "../components/ui";
 import { num, pval } from "../lib/format";
+import { figures, tableI, tableII, tableIII, tableIV } from "../research/data";
 
-function Fig({ src, caption }: { src: string; caption: string }) {
+function Plates({ items }: { items: { src: string; caption: string }[] }) {
   return (
-    <figure className="fig">
-      <a href={src} target="_blank" rel="noreferrer"><img src={src} alt={caption} loading="lazy" /></a>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
-
-function Section({ id, title, takeaway, children }: { id: string; title: string; takeaway: string; children: React.ReactNode }) {
-  return (
-    <section className="card" id={id}>
-      <h2 style={{ marginBottom: 10 }}>{title}</h2>
-      <p className="takeaway">{takeaway}</p>
-      <div className="stack">{children}</div>
-    </section>
+    <div className="plates">
+      {items.map((f) => {
+        const [fig, ...rest] = f.caption.split(" · ");
+        return (
+          <figure className="plate" key={f.caption}>
+            <a href={f.src} target="_blank" rel="noreferrer"><img src={f.src} alt={f.caption} loading="lazy" /></a>
+            <figcaption>{rest.length ? <><b>{fig}.</b> {rest.join(" · ")}</> : f.caption}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
   );
 }
 
@@ -27,20 +25,32 @@ function TableI() {
   const lower = new Set(["FPR", "FP", "FN"]);
   return (
     <div className="table-wrap">
-      <table className="t">
-        <caption className="small muted" style={{ captionSide: "top", textAlign: "left", paddingBottom: 6 }}>TABLE I · Text classifiers on the email test set (n = 2,627)</caption>
-        <thead><tr><th>Metric</th>{tableI.models.map((m) => <th key={m} className="num">{m}</th>)}</tr></thead>
+      <table className="bt">
+        <caption><b>TABLE I</b>Text classifiers on the email test set (n = 2,627). Best value underlined.</caption>
+        <thead><tr><th>Metric</th>{tableI.models.map((m) => <th key={m} className="r">{m}</th>)}</tr></thead>
         <tbody>
           {tableI.rows.map((r) => {
             const b = best(r.values, lower.has(r.metric));
             return (
               <tr key={r.metric}>
                 <td>{r.metric}</td>
-                {r.values.map((v, i) => <td key={i} className={`num ${v === b ? "best" : ""}`}>{r.integer ? v : num(v, 4)}</td>)}
+                {r.values.map((v, i) => <td key={i} className={`n r ${v === b ? "best" : ""}`}>{r.integer ? v : num(v, 4)}</td>)}
               </tr>
             );
           })}
         </tbody>
+      </table>
+    </div>
+  );
+}
+
+function McNemarE1() {
+  return (
+    <div className="table-wrap">
+      <table className="bt">
+        <caption><b>McNEMAR</b>Exact test between text models. p &gt; 0.05: no significant difference.</caption>
+        <thead><tr><th>Model A</th><th>Model B</th><th className="r">p</th></tr></thead>
+        <tbody>{tableI.mcnemar.map((r) => <tr key={r.A + r.B}><td>{r.A}</td><td>{r.B}</td><td className="n r">{num(r.p_value_exact, 3)}</td></tr>)}</tbody>
       </table>
     </div>
   );
@@ -49,18 +59,16 @@ function TableI() {
 function TableII() {
   return (
     <div className="table-wrap">
-      <table className="t">
-        <caption className="small muted" style={{ captionSide: "top", textAlign: "left", paddingBottom: 6 }}>
-          TABLE II · Hostname-only URL classifiers on unseen registered domains. (A) full test set, {tableII.nFull.toLocaleString()} hosts; (B) apex-only subset, {tableII.nApex.toLocaleString()} hosts.
-        </caption>
-        <thead><tr><th>Metric</th>{tableII.models.map((m) => <th key={m} className="num">{m}</th>)}</tr></thead>
+      <table className="bt">
+        <caption><b>TABLE II</b>Hostname-only URL classifiers on unseen registered domains. (A) full test set, {tableII.nFull.toLocaleString()} hosts; (B) apex-only subset, {tableII.nApex.toLocaleString()} hosts.</caption>
+        <thead><tr><th>Metric</th>{tableII.models.map((m) => <th key={m} className="r">{m}</th>)}</tr></thead>
         <tbody>
           {tableII.rows.map((r) => {
             const b = best(r.values, r.metric.includes("FPR"));
             return (
               <tr key={r.metric}>
                 <td>{r.metric}</td>
-                {r.values.map((v, i) => <td key={i} className={`num ${v === b ? "best" : ""}`}>{num(v, 4)}</td>)}
+                {r.values.map((v, i) => <td key={i} className={`n r ${v === b ? "best" : ""}`}>{num(v, 4)}</td>)}
               </tr>
             );
           })}
@@ -70,25 +78,22 @@ function TableII() {
   );
 }
 
-function heat(v: number) {
-  // 0 -> red, 100 -> green, mixed into the surface colour so text stays readable in both themes
-  const hue = Math.round((v / 100) * 140);
-  return { background: `hsl(${hue} 70% 50% / 0.22)` };
-}
+/** Ink-density shading: darker = higher. Works in both themes because it mixes the ink colour. */
+const shade = (t: number) => ({ background: `color-mix(in srgb, var(--ink) ${Math.round(t * 16)}%, transparent)` });
 
 function TableIII() {
   return (
     <div className="table-wrap">
-      <table className="t heat">
-        <caption className="small muted" style={{ captionSide: "top", textAlign: "left", paddingBottom: 6 }}>
-          TABLE III · Decode success (%) on 1,000 codes per variant · pyzbar {tableIII.versions.pyzbar}, OpenCV {tableIII.versions.opencv}, zxing-cpp {tableIII.versions["zxing-cpp"]}
-        </caption>
-        <thead><tr><th>Variant</th>{tableIII.decoderLabels.map((d) => <th key={d} className="num" style={{ textAlign: "center" }}>{d}</th>)}</tr></thead>
+      <table className="bt heat">
+        <caption><b>TABLE III</b>Decode success (%) on 1,000 codes per variant · pyzbar {tableIII.versions.pyzbar}, OpenCV {tableIII.versions.opencv}, zxing-cpp {tableIII.versions["zxing-cpp"]}</caption>
+        <thead><tr><th>Variant</th>{tableIII.decoderLabels.map((d) => <th key={d} className="r">{d}</th>)}</tr></thead>
         <tbody>
           {tableIII.rows.map((r) => (
             <tr key={r.variant} className={r.total ? "total" : ""}>
-              <td>{r.variant}</td>
-              {r.values.map((v, i) => <td key={i} className="cell" style={heat(v)}>{v.toFixed(1)}</td>)}
+              <td style={{ fontFamily: "var(--sans)" }}>{r.variant}</td>
+              {r.values.map((v, i) => (
+                <td key={i} className="n r" style={{ ...shade(v / 100), color: v < 50 ? "var(--red)" : undefined, fontWeight: v < 50 ? 600 : undefined }}>{v.toFixed(1)}</td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -108,27 +113,26 @@ const METRICS: { id: M; label: string; good: "high" | "low" }[] = [
 function TableIV() {
   const [m, setM] = useState<M>("recall");
   const meta = METRICS.find((x) => x.id === m)!;
-  const color = (v: number) => {
-    const g = meta.good === "high" ? v : 1 - Math.min(1, v * 3);
-    return { background: `hsl(${Math.round(g * 140)} 70% 50% / 0.24)` };
-  };
+  const bad = (v: number) => (meta.good === "high" ? v < 0.5 : v > 0.15);
   return (
-    <div className="stack" style={{ gap: 10 }}>
+    <div className="stack" style={{ gap: 14 }}>
       <div className="row">
-        <span className="small muted">TABLE IV · Controlled evasion benchmark, 1,000 emails per variant (500 phishing / 500 legitimate)</span>
+        <span className="small muted"><b className="mono" style={{ fontSize: 11.5, letterSpacing: ".1em", marginRight: 8 }}>TABLE IV</b>Controlled evasion benchmark, 1,000 emails per variant.</span>
         <span className="spacer" />
-        <div className="tabs">{METRICS.map((x) => <button key={x.id} className={m === x.id ? "on" : ""} onClick={() => setM(x.id)}>{x.label}</button>)}</div>
+        <div className="seg">{METRICS.map((x) => <button key={x.id} className={m === x.id ? "on" : ""} onClick={() => setM(x.id)}>{x.label}</button>)}</div>
       </div>
       <div className="table-wrap">
-        <table className="t heat">
-          <thead><tr><th>Variant</th>{tableIV.configLabels.map((c) => <th key={c} style={{ textAlign: "center" }}>{c}</th>)}</tr></thead>
+        <table className="bt heat">
+          <thead><tr><th>Variant</th>{tableIV.configLabels.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
           <tbody>
             {tableIV.variants.map((v) => (
               <tr key={v}>
-                <td>{v}</td>
+                <td style={{ fontFamily: "var(--sans)" }}><span className="mono" style={{ fontWeight: 600, marginRight: 8 }}>{v.split(" ")[0]}</span>{v.split(" ").slice(1).join(" ")}</td>
                 {tableIV.configs.map((c) => {
                   const r = tableIV.get(v, c);
-                  return <td key={c} className="cell" style={r ? color(r[m]) : undefined}>{r ? num(r[m], 3) : "—"}</td>;
+                  if (!r) return <td key={c} className="n r">—</td>;
+                  const val = r[m];
+                  return <td key={c} className="n r" style={{ ...shade(meta.good === "high" ? val : 1 - Math.min(1, val * 4)), color: bad(val) ? "var(--red)" : undefined, fontWeight: bad(val) ? 600 : undefined }}>{num(val, 3)}</td>;
                 })}
               </tr>
             ))}
@@ -143,15 +147,15 @@ function McNemarE4() {
   const rows = tableIV.mcnemar.filter((r) => !r.variant.startsWith("V0"));
   return (
     <div className="table-wrap">
-      <table className="t">
-        <caption className="small muted" style={{ captionSide: "top", textAlign: "left", paddingBottom: 6 }}>Exact McNemar test (Eq. 6), QShield C4 against each baseline</caption>
-        <thead><tr><th>Variant</th><th>Baseline</th><th className="num">C4 right, baseline wrong</th><th className="num">C4 wrong, baseline right</th><th className="num">p</th></tr></thead>
+      <table className="bt">
+        <caption><b>McNEMAR</b>Exact test (Eq. 6), QShield C4 against each baseline.</caption>
+        <thead><tr><th>Variant</th><th>Baseline</th><th className="r">C4 right, base wrong</th><th className="r">C4 wrong, base right</th><th className="r">p</th></tr></thead>
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>
-              <td>{r.variant}</td><td>{r.B}</td>
-              <td className="num">{r.A_right_B_wrong}</td><td className="num">{r.A_wrong_B_right}</td>
-              <td className={`num ${r.p_value_exact < 0.05 ? "best" : ""}`}>{r.A_right_B_wrong + r.A_wrong_B_right === 0 ? "identical" : pval(r.p_value_exact)}</td>
+              <td>{r.variant}</td><td className="faint">{r.B}</td>
+              <td className="n r">{r.A_right_B_wrong}</td><td className="n r">{r.A_wrong_B_right}</td>
+              <td className={`n r ${r.p_value_exact < 0.05 ? "best" : "faint"}`}>{r.A_right_B_wrong + r.A_wrong_B_right === 0 ? "identical" : pval(r.p_value_exact)}</td>
             </tr>
           ))}
         </tbody>
@@ -169,51 +173,52 @@ export default function Research() {
   const qsRecalls = tableIV.variants.filter((v) => !v.startsWith("V0")).map((v) => tableIV.get(v, "C4 QShield")?.recall ?? 0);
 
   return (
-    <div className="stack">
-      <div className="page-head">
-        <div>
-          <h1>Research results</h1>
-          <p>
-            The four experiments from <i>QShield: AI-Powered Multi-Modal Phishing Detection with OCR and QR-Code Analysis</i>.
-            Every number below is loaded from the committed experiment outputs, not typed in.
-          </p>
-        </div>
-        <nav className="tabs">{["e1", "e2", "e3", "e4"].map((e) => <a key={e} href={`#${e}`} style={{ padding: "6px 12px" }}>{e.toUpperCase()}</a>)}</nav>
+    <>
+      <div className="stack" style={{ gap: 16, marginBottom: 36 }}>
+        <span className="eyebrow">Paper · four experiments</span>
+        <h1 style={{ maxWidth: 900 }}>Clean-text detection is solved. <span className="v-phishing">Visual evasion is not.</span></h1>
+        <p className="lede">
+          Results from <i>QShield: AI-Powered Multi-Modal Phishing Detection with OCR and QR-Code Analysis</i>. Every number
+          on this page is read from the committed experiment outputs at build time.
+        </p>
+        <nav className="toc">{["E1 Text", "E2 URL", "E3 QR decoders", "E4 Evasion"].map((e) => <a key={e} href={`#${e.split(" ")[0].toLowerCase()}`}>{e} ↓</a>)}</nav>
       </div>
 
-      <div className="grid grid-4">
-        <div className="card kpi"><div className="label">Clean-text accuracy (E1)</div><div className="hero-num">{(Math.min(...acc) * 100).toFixed(1)}–{(Math.max(...acc) * 100).toFixed(1)}%</div><div className="sub">Saturated: models are statistically tied</div></div>
-        <div className="card kpi"><div className="label">URL F1, apex-only (E2)</div><div className="hero-num">{Math.max(...apexF1).toFixed(2)}</div><div className="sub">after removing a {(tableII.shortcutAccuracy * 100).toFixed(2)}% formatting shortcut</div></div>
-        <div className="card kpi"><div className="label">pyzbar on inverted QR (E3)</div><div className="hero-num" style={{ color: "var(--phish)" }}>{inv?.values[0].toFixed(0)}%</div><div className="sub">zxing-cpp: {inv?.values[2].toFixed(0)}%</div></div>
-        <div className="card kpi"><div className="label">Text-only recall under evasion (E4)</div><div className="hero-num"><span className="faint" style={{ fontSize: 26 }}>{c1v0?.recall.toFixed(2)} →</span> <span style={{ color: "var(--phish)" }}>{c1v1?.recall.toFixed(2)}</span></div><div className="sub">QShield restores {Math.min(...qsRecalls).toFixed(2)}–{Math.max(...qsRecalls).toFixed(2)}</div></div>
+      <div className="figures">
+        <div className="figure"><span className="eyebrow">E1 · clean text</span><span className="big">{(Math.max(...acc) * 100).toFixed(1)}%</span><span className="what">best accuracy; all three models within {((Math.max(...acc) - Math.min(...acc)) * 100).toFixed(1)} points</span></div>
+        <div className="figure"><span className="eyebrow">E2 · URL, apex-only</span><span className="big">{Math.max(...apexF1).toFixed(2)}</span><span className="what">F1 once the {(tableII.shortcutAccuracy * 100).toFixed(2)}% formatting shortcut is removed</span></div>
+        <div className="figure"><span className="eyebrow">E3 · inverted QR</span><span className="big v-phishing">{inv?.values[0].toFixed(0)}%</span><span className="what">decoded by pyzbar; zxing-cpp decodes {inv?.values[2].toFixed(0)}%</span></div>
+        <div className="figure"><span className="eyebrow">E4 · text-only recall</span><span className="big"><span className="faint">{c1v0?.recall.toFixed(2)}→</span><span className="v-phishing">{c1v1?.recall.toFixed(2)}</span></span><span className="what">under evasion; QShield restores {Math.min(...qsRecalls).toFixed(2)}–{Math.max(...qsRecalls).toFixed(2)}</span></div>
       </div>
 
-      <Section id="e1" title="E1 · Text classification on clean email" takeaway="On clean text, TF-IDF + Logistic Regression is as good as DistilBERT (McNemar p > 0.05): text-only detection is saturated, so the open problem is elsewhere.">
-        <TableI />
-        <div className="table-wrap">
-          <table className="t">
-            <thead><tr><th>McNemar</th><th>vs</th><th className="num">p</th></tr></thead>
-            <tbody>{tableI.mcnemar.map((r) => <tr key={r.A + r.B}><td>{r.A}</td><td>{r.B}</td><td className="num">{num(r.p_value_exact, 3)}</td></tr>)}</tbody>
-          </table>
-        </div>
-        <div className="grid grid-2">{figures.e1.map((f) => <Fig key={f.caption} {...f} />)}</div>
-      </Section>
+      <section className="section">
+        <SectionHead id="e1" idx="E1" title="Text classification on clean email" aside="17,513 deduplicated emails" />
+        <p className="takeaway">TF-IDF with Logistic Regression is statistically indistinguishable from fine-tuned DistilBERT. On clean text there is little headroom left, so the open problem is elsewhere.</p>
+        <div className="cols cols-main"><TableI /><McNemarE1 /></div>
+        <Plates items={figures.e1} />
+      </section>
 
-      <Section id="e2" title="E2 · URL classification without the formatting shortcut" takeaway={`PhiUSIIL can be "solved" at ${(tableII.shortcutAccuracy * 100).toFixed(2)}% by a formatting rule. On canonical hostnames split by registered domain, the best F1 is ${Math.max(...tableII.rows[0].values).toFixed(2)}, and ${Math.max(...apexF1).toFixed(2)} on apex-only hosts.`}>
+      <section className="section">
+        <SectionHead id="e2" idx="E2" title="URL classification without the shortcut" aside={`${tableII.hosts.toLocaleString()} canonical hosts`} />
+        <p className="takeaway">PhiUSIIL can be “solved” at {(tableII.shortcutAccuracy * 100).toFixed(2)}% by a formatting rule alone. On canonical hostnames split by registered domain the best F1 is {Math.max(...tableII.rows[0].values).toFixed(2)}, falling to {Math.max(...apexF1).toFixed(2)} on apex-only hosts.</p>
         <TableII />
-        <div className="grid grid-2">{figures.e2.map((f) => <Fig key={f.caption} {...f} />)}</div>
-      </Section>
+        <Plates items={figures.e2} />
+      </section>
 
-      <Section id="e3" title="E3 · QR decoder robustness" takeaway="Decoder choice alone moves recovery between 0% and 100%. The common Python decoder (pyzbar) is blind to inverted-colour codes; zxing-cpp reads every variant.">
+      <section className="section">
+        <SectionHead id="e3" idx="E3" title="QR decoder robustness" aside="5,000 synthetic codes" />
+        <p className="takeaway">Decoder choice alone moves recovery between 0% and 100%. The common Python decoder is blind to inverted-colour codes; zxing-cpp reads every variant.</p>
         <TableIII />
-        <div className="grid grid-2">{figures.e3.map((f) => <Fig key={f.caption} {...f} />)}</div>
-      </Section>
+        <Plates items={figures.e3} />
+      </section>
 
-      <Section id="e4" title="E4 · Controlled evasion benchmark (main result)" takeaway={`Move the lure out of the text layer and a text-only detector drops to chance (recall ${c1v1?.recall.toFixed(3)}, ROC-AUC ${c1v1?.auc.toFixed(3)}). QShield recovers every variant, at the cost of a higher FPR under max-fusion.`}>
+      <section className="section">
+        <SectionHead id="e4" idx="E4" title="Controlled evasion benchmark" aside="main result" />
+        <p className="takeaway">Move the lure out of the text layer and a text-only detector falls to chance (recall {c1v1?.recall.toFixed(3)}, ROC-AUC {c1v1?.auc.toFixed(3)}). QShield recovers every variant, at the cost of a higher false-positive rate under max-fusion.</p>
         <TableIV />
-        <McNemarE4 />
-        <div className="grid grid-2">{figures.e4.map((f) => <Fig key={f.caption} {...f} />)}</div>
-      </Section>
-    </div>
+        <div style={{ marginTop: 32 }}><McNemarE4 /></div>
+        <Plates items={figures.e4} />
+      </section>
+    </>
   );
 }

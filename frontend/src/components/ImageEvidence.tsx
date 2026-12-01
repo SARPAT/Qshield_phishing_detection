@@ -17,9 +17,9 @@ export default function ImageEvidence({ src, qrs, alt }: { src: string; qrs: Dec
             const fs = Math.max(12, size.w / 28);
             return (
               <g key={i}>
-                <polygon points={pts} fill="rgba(79,70,229,.12)" stroke="#6366f1" strokeWidth={Math.max(2, size.w / 160)} strokeLinejoin="round" />
-                <rect x={x} y={Math.max(0, y - fs * 1.5)} width={fs * 6.2} height={fs * 1.4} rx={fs * 0.3} fill="#4f46e5" />
-                <text x={x + fs * 0.4} y={Math.max(0, y - fs * 1.5) + fs * 1.02} fill="#fff" fontSize={fs} fontFamily="Inter, sans-serif" fontWeight={600}>
+                <polygon points={pts} fill="rgba(255,225,77,.18)" stroke="#c8361d" strokeWidth={Math.max(2, size.w / 160)} strokeLinejoin="round" />
+                <rect x={x} y={Math.max(0, y - fs * 1.5)} width={fs * 6.2} height={fs * 1.4} fill="#c8361d" />
+                <text x={x + fs * 0.4} y={Math.max(0, y - fs * 1.5) + fs * 1.02} fill="#fff" fontSize={fs} fontFamily="IBM Plex Mono, monospace" fontWeight={600}>
                   QR · {q.decoder}
                 </text>
               </g>
