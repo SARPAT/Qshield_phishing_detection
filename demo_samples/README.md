@@ -31,3 +31,14 @@ every legitimate sample is legitimate under all four configurations (<= 0.10).
 `index.json` follows the `Sample` schema in `docs/api/openapi.yaml`; the backend
 (S4) serves this folder under `/api/samples` and the dashboard (S5) shows it as
 one-click demo buttons.
+
+## live/
+
+Three extra emails for uploading by hand on the Scan page (not in `index.json`,
+so they are not one-click buttons). Regenerate with `python -m qshield.synth.live_demo`.
+
+| File | What it is | Verdict with `models-v1` (C1 / C4) |
+|------|------------|-------------------------------------|
+| `1_legit_guest_lecture.eml` | lecture notice, plain QR to arXiv | legitimate 0.07 / legitimate 0.07 |
+| `2_phish_payroll_image_qr.eml` | payroll lure as image + inverted QR | legitimate 0.01 / phishing 1.00 |
+| `3_phish_parcel_text_qr.eml` | neutral text + QR drawn in Unicode blocks | legitimate 0.01 / phishing 0.88 |

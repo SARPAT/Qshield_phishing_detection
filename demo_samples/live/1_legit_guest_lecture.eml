@@ -1,0 +1,69 @@
+From: Dr. A. Rao, Contoso College CSE <a.rao@contoso-college.example>
+To: saransh.student@contoso-college.example
+Subject: Guest lecture on Friday: AI for email security
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==qshield-boundary-0=="
+Date: Tue, 01 Dec 2026 10:02:00 +0530
+Message-ID: <live-demo-1@contoso-college.example>
+
+--==qshield-boundary-0==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello everyone,
+
+This Friday at 11 AM in Seminar Hall 2 we have a guest lecture on AI for emai=
+l security. Please read the survey paper before the talk; the QR code below l=
+inks to it on arXiv. Attendance will be taken at the door.
+
+Regards,
+Dr. A. Rao
+Department of Computer Science
+
+--==qshield-boundary-0==
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="==qshield-boundary-1=="
+
+--==qshield-boundary-1==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body style=3D"font-family:monospace"><p>Hello everyone,<br><br>This Fr=
+iday at 11 AM in Seminar Hall 2 we have a guest lecture on AI for email secur=
+ity. Please read the survey paper before the talk; the QR code below links to=
+ it on arXiv. Attendance will be taken at the door.<br><br>Regards,<br>Dr. A.=
+ Rao<br>Department of Computer Science</p><p><img src=3D"cid:img0@qshield.exa=
+mple" alt=3D""></p></body></html>
+
+--==qshield-boundary-1==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="lecture-reading-qr.png"
+Content-ID: <img0@qshield.example>
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAANSUhEUgAAAN4AAADeCAIAAADdBSngAAAEZElEQVR4nO3dUW4jKRRA0clo9r/l
+zAKqP0oIHrftc77Ttju5QsJQ8PP7+/sP9Px7+wPAn0mTKGkSJU2ipEmUNImSJlHSJEqaREmTKGkS
+JU2ipEmUNImSJlHSJEqaREmTKGkSJU2ipEmUNImSJlH/7Xqhn5+fXS+14Pk0/fPzvPmZtfeadO7/
+tcuu349RkyhpEiVNoqRJlDSJ2jZDfzo3k30zA9317rteZ9esee3z3P1brDFqEiVNoqRJlDSJkiZR
+B2foT3fXrHfNJSdX55+v8+bd3+jvHzBqEiVNoqRJlDSJkiZRozP0SedmoHd3y3/P7XhGTaKkSZQ0
+iZImUdIk6mNn6Gt2rY9Prqp/6pzdqEmUNImSJlHSJEqaRI3O0D91Lvl0bi967fn6c4yaREmTKGkS
+JU2ipEnUwRn63RPFn3ad997/mafa3+INoyZR0iRKmkRJkyhpEvXTX0tdM/ls+K5Z8zfvaX8yahIl
+TaKkSZQ0iZImUdtm6JP7us/dXNZfa578zLu+Z1hj1CRKmkRJkyhpEiVNorbtcp/csz251vw9a9ZP
+d7+vMGoSJU2ipEmUNImSJlGju9zvrrPv+pk1k98qTO6Nt4bO15EmUdIkSppESZOo3G1ra3eZvfmZ
+N698bl6/NtO/+z3D3acAjJpESZMoaRIlTaKkSdRfsIY+OSucfPL63Or8OZOr80ZNoqRJlDSJkiZR
+0iTq4Ay9ttd68vuBu6ey331+3C53Ppw0iZImUdIkSppEbdvl3n82/DPOjnvz+zn3W53c927UJEqa
+REmTKGkSJU2iDt62tsvkHeVrzt2Hvuvddz3dv+t13jBqEiVNoqRJlDSJkiZRB29be2Pt9LY3zs2R
+d504t/bKu/R3FBg1iZImUdIkSppESZOoy7vc36jdSD75ee5+7zG5E+DJqEmUNImSJlHSJEqaRF0+
+y32XXXPJu98z3D3v7ty5AWuMmkRJkyhpEiVNoqRJVO4+9KfJGeiaXfehT57Ddu5O+V2MmkRJkyhp
+EiVNoqRJ1OhJcbVnsd/o39p2jl3u8AfSJEqaREmTKGkSdfmkuHOvMzmTPXfC+eQr1573N2oSJU2i
+pEmUNImSJlEHT4qbtDa7vHsr2bk58uSz6ucYNYmSJlHSJEqaREmTqIPPoU/eP/7m3d88G353PXry
+ZvO1f+U5dJAmVdIkSppESZOo0ZPiJm9bmzy9fNfnWftXu2bNb/7v1tBBmlRJkyhpEiVNov6Cs9zX
+nNuL/ua9Jp/yvnsnmpPi+DrSJEqaREmTKGkS9bEz9Ke7c+1dz4avrWvXdrC/YdQkSppESZMoaRIl
+TaJGZ+i108KfJk94m7whffIkvV2MmkRJkyhpEiVNoqRJ1MEZ+t012cnzzGvn2E8+vX7uWxejJlHS
+JEqaREmTKGkS9dNf1+Y7GTWJkiZR0iRKmkRJkyhpEiVNoqRJlDSJkiZR0iRKmkRJkyhpEiVNoqRJ
+lDSJkiZR0iRKmkRJkyhpEiVNov4H1kwa2nD8/FEAAAAASUVORK5CYII=
+
+--==qshield-boundary-1==--
+
+--==qshield-boundary-0==--
