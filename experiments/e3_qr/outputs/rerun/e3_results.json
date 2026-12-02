@@ -1,0 +1,199 @@
+{
+  "decode_success_pct": {
+    "plain": {
+      "pyzbar": 100.0,
+      "opencv": 98.3,
+      "zxing-cpp": 100.0,
+      "any_stock": 100.0,
+      "qshield": 100.0
+    },
+    "inverted_color": {
+      "pyzbar": 0.0,
+      "opencv": 0.0,
+      "zxing-cpp": 100.0,
+      "any_stock": 100.0,
+      "qshield": 100.0
+    },
+    "logo": {
+      "pyzbar": 91.9,
+      "opencv": 98.0,
+      "zxing-cpp": 100.0,
+      "any_stock": 100.0,
+      "qshield": 100.0
+    },
+    "styled": {
+      "pyzbar": 100.0,
+      "opencv": 99.3,
+      "zxing-cpp": 100.0,
+      "any_stock": 100.0,
+      "qshield": 100.0
+    },
+    "ascii": {
+      "pyzbar": 11.1,
+      "opencv": 63.1,
+      "zxing-cpp": 100.0,
+      "any_stock": 100.0,
+      "qshield": 100.0
+    },
+    "ALL": {
+      "pyzbar": 60.6,
+      "opencv": 71.7,
+      "zxing-cpp": 100.0,
+      "any_stock": 100.0,
+      "qshield": 100.0
+    }
+  },
+  "median_stock_latency_ms_all_three": {
+    "plain": {
+      "stock_ms": 28.5
+    },
+    "inverted_color": {
+      "stock_ms": 20.3
+    },
+    "logo": {
+      "stock_ms": 34.4
+    },
+    "styled": {
+      "stock_ms": 36.8
+    },
+    "ascii": {
+      "stock_ms": 23.7
+    }
+  },
+  "paper_comparison": [
+    {
+      "variant": "plain",
+      "decoder": "pyzbar",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "plain",
+      "decoder": "opencv",
+      "rerun": 98.3,
+      "paper": 98.3,
+      "delta": 0.0
+    },
+    {
+      "variant": "plain",
+      "decoder": "zxing-cpp",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "inverted_color",
+      "decoder": "pyzbar",
+      "rerun": 0.0,
+      "paper": 0.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "inverted_color",
+      "decoder": "opencv",
+      "rerun": 0.0,
+      "paper": 0.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "inverted_color",
+      "decoder": "zxing-cpp",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "logo",
+      "decoder": "pyzbar",
+      "rerun": 91.9,
+      "paper": 91.9,
+      "delta": 0.0
+    },
+    {
+      "variant": "logo",
+      "decoder": "opencv",
+      "rerun": 98.0,
+      "paper": 98.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "logo",
+      "decoder": "zxing-cpp",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "styled",
+      "decoder": "pyzbar",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "styled",
+      "decoder": "opencv",
+      "rerun": 99.3,
+      "paper": 99.3,
+      "delta": 0.0
+    },
+    {
+      "variant": "styled",
+      "decoder": "zxing-cpp",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "ascii",
+      "decoder": "pyzbar",
+      "rerun": 11.1,
+      "paper": 11.1,
+      "delta": 0.0
+    },
+    {
+      "variant": "ascii",
+      "decoder": "opencv",
+      "rerun": 63.1,
+      "paper": 63.1,
+      "delta": 0.0
+    },
+    {
+      "variant": "ascii",
+      "decoder": "zxing-cpp",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    },
+    {
+      "variant": "ALL",
+      "decoder": "pyzbar",
+      "rerun": 60.6,
+      "paper": 60.6,
+      "delta": 0.0
+    },
+    {
+      "variant": "ALL",
+      "decoder": "opencv",
+      "rerun": 71.7,
+      "paper": 71.7,
+      "delta": 0.0
+    },
+    {
+      "variant": "ALL",
+      "decoder": "zxing-cpp",
+      "rerun": 100.0,
+      "paper": 100.0,
+      "delta": 0.0
+    }
+  ],
+  "versions": {
+    "opencv": "5.1.0.95",
+    "zxing-cpp": "3.2.0.post1",
+    "pyzbar": "0.1.9"
+  },
+  "n_urls": 1000,
+  "synthetic": false,
+  "note_ascii": "stock columns for ascii are measured on a rendered screenshot (generous to the baseline); in a real email the code is text, which only the QShield text path reads"
+}

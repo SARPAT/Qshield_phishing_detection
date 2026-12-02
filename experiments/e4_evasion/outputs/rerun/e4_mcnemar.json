@@ -1,0 +1,98 @@
+[
+  {
+    "variant":"V0 original",
+    "A":"C4 QShield",
+    "B":"C1 text",
+    "A_right_B_wrong":0,
+    "A_wrong_B_right":0,
+    "p_value_exact":1.0
+  },
+  {
+    "variant":"V1 lure-as-image",
+    "A":"C4 QShield",
+    "B":"C1 text",
+    "A_right_B_wrong":466,
+    "A_wrong_B_right":7,
+    "p_value_exact":8.367843598e-128
+  },
+  {
+    "variant":"V2 plain QR",
+    "A":"C4 QShield",
+    "B":"C1 text",
+    "A_right_B_wrong":343,
+    "A_wrong_B_right":52,
+    "p_value_exact":1.136847465e-53
+  },
+  {
+    "variant":"V3 inverted QR",
+    "A":"C4 QShield",
+    "B":"C1 text",
+    "A_right_B_wrong":340,
+    "A_wrong_B_right":55,
+    "p_value_exact":2.923638361e-51
+  },
+  {
+    "variant":"V4 ASCII QR",
+    "A":"C4 QShield",
+    "B":"C1 text",
+    "A_right_B_wrong":338,
+    "A_wrong_B_right":43,
+    "p_value_exact":6.25210368e-58
+  },
+  {
+    "variant":"V5 image+inv QR",
+    "A":"C4 QShield",
+    "B":"C1 text",
+    "A_right_B_wrong":492,
+    "A_wrong_B_right":49,
+    "p_value_exact":4.5510684e-93
+  },
+  {
+    "variant":"V0 original",
+    "A":"C4 QShield",
+    "B":"C3 +OCR+QR (pyzbar)",
+    "A_right_B_wrong":0,
+    "A_wrong_B_right":0,
+    "p_value_exact":1.0
+  },
+  {
+    "variant":"V1 lure-as-image",
+    "A":"C4 QShield",
+    "B":"C3 +OCR+QR (pyzbar)",
+    "A_right_B_wrong":0,
+    "A_wrong_B_right":0,
+    "p_value_exact":1.0
+  },
+  {
+    "variant":"V2 plain QR",
+    "A":"C4 QShield",
+    "B":"C3 +OCR+QR (pyzbar)",
+    "A_right_B_wrong":0,
+    "A_wrong_B_right":0,
+    "p_value_exact":1.0
+  },
+  {
+    "variant":"V3 inverted QR",
+    "A":"C4 QShield",
+    "B":"C3 +OCR+QR (pyzbar)",
+    "A_right_B_wrong":314,
+    "A_wrong_B_right":42,
+    "p_value_exact":1.305316391e-52
+  },
+  {
+    "variant":"V4 ASCII QR",
+    "A":"C4 QShield",
+    "B":"C3 +OCR+QR (pyzbar)",
+    "A_right_B_wrong":338,
+    "A_wrong_B_right":43,
+    "p_value_exact":6.25210368e-58
+  },
+  {
+    "variant":"V5 image+inv QR",
+    "A":"C4 QShield",
+    "B":"C3 +OCR+QR (pyzbar)",
+    "A_right_B_wrong":25,
+    "A_wrong_B_right":47,
+    "p_value_exact":0.0127745955
+  }
+]
