@@ -1,7 +1,8 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { Moon, Sun } from "lucide-react";
 import { useState } from "react";
+import { NavLink, Outlet } from "react-router-dom";
 import { api, MOCK } from "../api/client";
-import { getTheme, setTheme, type Theme } from "../lib/theme";
+import { getTheme, setTheme } from "../lib/theme";
 import { useAsync } from "../lib/useAsync";
 import Logo from "./Logo";
 
@@ -12,56 +13,42 @@ const links = [
   { to: "/research", label: "Research" },
 ];
 
+function isDark() {
+  const t = getTheme();
+  return t === "dark" || (t === "system" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+}
+
 function ThemeToggle() {
-  const [t, setT] = useState<Theme>(getTheme());
-  const next: Record<Theme, Theme> = { system: "light", light: "dark", dark: "system" };
-  const label: Record<Theme, string> = { system: "Auto", light: "Light", dark: "Dark" };
+  const [dark, setDark] = useState(isDark());
   return (
-    <button className="linkbtn" title="Switch theme" onClick={() => { setTheme(next[t]); setT(next[t]); }}>
-      ◐ {label[t]}
+    <button className="icon-btn" aria-label="Toggle theme" onClick={() => { setTheme(dark ? "light" : "dark"); setDark(!dark); }}>
+      {dark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   );
 }
 
+/** Only says something when the setup is not the normal live one. */
 function Status() {
   const { data, error } = useAsync(() => api.health(), []);
-  const comps = data?.inference?.components ?? {};
-  const stubs = Object.entries(comps).filter(([, v]) => String(v).startsWith("stub"));
-  let cls = "ok", text = "Live";
-  if (MOCK) [cls, text] = ["warn", "Mock data"];
-  else if (error) [cls, text] = ["bad", "Backend offline"];
-  else if (!data) [cls, text] = ["", "Connecting"];
-  else if (stubs.length) [cls, text] = ["warn", `Live · ${stubs.length} stub`];
-  const title = MOCK
-    ? "In-browser mock API: real QR decoding, heuristic scorers in place of the trained models."
-    : Object.entries(comps).map(([k, v]) => `${k}: ${v}`).join("\n") || error;
-  return <span className={`status ${cls}`} title={title}><i />{text}</span>;
+  if (MOCK) return <span className="small faint" title="In-browser mock API. Scores come from simple heuristics, not the trained models.">Mock</span>;
+  if (error) return <span className="small red">Backend offline</span>;
+  const stubs = Object.values(data?.inference?.components ?? {}).filter((v) => String(v).startsWith("stub")).length;
+  return stubs ? <span className="small faint" title="Some components are running as stubs">{stubs} stub{stubs > 1 ? "s" : ""}</span> : null;
 }
 
 export default function Layout() {
   return (
     <>
-      <header className="topbar">
+      <header className="bar">
         <div className="wrap">
-          <NavLink to="/" className="wordmark"><Logo size={18} /> QSHIELD</NavLink>
-          <nav className="nav">
+          <NavLink to="/" className="logo"><Logo size={20} /><span>QShield</span></NavLink>
+          <nav className="links">
             {links.map((l) => <NavLink key={l.to} to={l.to} end={l.end}>{l.label}</NavLink>)}
           </nav>
-          <div className="right">
-            <Status />
-            <ThemeToggle />
-          </div>
+          <div className="bar-right"><Status /><ThemeToggle /></div>
         </div>
       </header>
-      <main className="page">
-        <div className="wrap"><Outlet /></div>
-      </main>
-      <footer className="footer">
-        <div className="wrap">
-          <span>QShield · multi-modal phishing detection with OCR and QR-code analysis</span>
-          <span>ABES Engineering College · 2026</span>
-        </div>
-      </footer>
+      <main><div className="wrap"><Outlet /></div></main>
     </>
   );
 }
