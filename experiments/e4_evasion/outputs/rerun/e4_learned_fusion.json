@@ -1,0 +1,12 @@
+{
+  "coefficients": {
+    "p_text": 4.0084466858678836,
+    "p_url": 5.141297279037154,
+    "url_applicable": -1.5454194860657247,
+    "intercept": -1.8533923355618027
+  },
+  "train_n_emails": 1000,
+  "train_rows": 6000,
+  "train_split": "E1 val emails + E2 val URLs, seed 23",
+  "artifact": "/home/patel/Qshield_phishing_detection/.claude/worktrees/upbeat-babbage-ac79df/models/fusion_learned_lr.joblib"
+}
