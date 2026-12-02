@@ -8,6 +8,7 @@
     "dev:mock": "vite --mode mock",
     "build": "tsc -b && vite build",
     "build:mock": "tsc -b && vite build --mode mock",
+    "build:static": "tsc -b && VITE_HASH_ROUTER=true vite build --mode mock --base=./",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
